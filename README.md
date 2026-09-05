@@ -3,7 +3,9 @@
 A complete, full-stack E-commerce web application featuring dynamic product listings, search & category filtering, product detail pages, shopping cart with persistent storage, user registration and login with JWT authentication, and end-to-end checkout/order processing with printable receipts and order history.
 
 > Official CodeAlpha Internship Task: [www.codealpha.tech](https://www.codealpha.tech)
+## 🌐 Live Demo
 
+🔗 **Live Website:** [https://your-deployed-link.com](https://simple-e-commerce-website-zjk5.onrender.com) >
 ---
 
 ## 🌟 Key Features
