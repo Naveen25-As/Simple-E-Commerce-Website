@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Order Processing - CodeAlpha Store</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      ✨ Exclusive Offer: Use code <strong>CODEALPHA10</strong> for 10% OFF! Free shipping on orders over $50 • <a href="https://www.codealpha.tech" target="_blank" rel="noopener">www.codealpha.tech</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>CodeAlpha</span>
+        <span class="brand-badge">Checkout</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/cart.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to Cart
+        </a>
+        <div class="auth-nav-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="flex: 1;">
+    <div class="page-header">
+      <h1 class="section-title">Checkout &amp; Order Processing</h1>
+      <p class="section-subtitle">Provide your delivery details and choose your payment method</p>
+    </div>
+
+    <!-- Empty Cart Fallback -->
+    <div id="checkoutEmptyState" style="display: none; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 5rem 1.5rem; text-align: center; margin-bottom: 4rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Your Cart is Empty</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">You need items in your cart before you can proceed to checkout.</p>
+      <a href="/index.html" class="btn btn-primary">Return to Store</a>
+    </div>
+
+    <!-- Main Checkout Grid -->
+    <form id="checkoutForm" onsubmit="Checkout.handleSubmit(event)">
+      <div class="checkout-grid" id="checkoutGrid">
+        <!-- Left Column: Forms -->
+        <div>
+          <!-- Guest vs Login Banner -->
+          <div id="authPromptBanner" style="background-color: var(--primary-light); border: 1px solid #c7d2fe; border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <strong style="color: var(--primary-dark); font-size: 0.95rem;">Have an account?</strong>
+              <span style="font-size: 0.85rem; color: var(--text-secondary); display: block;">Sign in for faster checkout and order tracking.</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="Auth.openModal('login')">Sign In Now</button>
+          </div>
+
+          <!-- Shipping Details Card -->
+          <div class="checkout-card">
+            <h2 class="checkout-card-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              1. Delivery &amp; Shipping Details
+            </h2>
+
+            <div class="form-grid two-col" style="margin-bottom: 1rem;">
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="Alex Morgan" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="custEmail">Email Address *</label>
+                <input type="email" id="custEmail" placeholder="alex.morgan@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-grid two-col" style="margin-bottom: 1rem;">
+              <div class="form-group">
+                <label for="custPhone">Phone Number *</label>
+                <input type="tel" id="custPhone" placeholder="+1 (555) 019-2834" required autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="streetAddress">Street Address *</label>
+                <input type="text" id="streetAddress" placeholder="123 Innovation Boulevard, Suite 400" required autocomplete="address-line1" />
+              </div>
+            </div>
+
+            <div class="form-grid three-col">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" placeholder="San Francisco" required autocomplete="address-level2" />
+              </div>
+              <div class="form-group">
+                <label for="state">State / Province *</label>
+                <input type="text" id="state" placeholder="California" required autocomplete="address-level1" />
+              </div>
+              <div class="form-group">
+                <label for="zip">Postal / ZIP Code *</label>
+                <input type="text" id="zip" placeholder="94105" required autocomplete="postal-code" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method Card -->
+          <div class="checkout-card">
+            <h2 class="checkout-card-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              2. Payment Method
+            </h2>
+
+            <div class="payment-options">
+              <!-- Credit Card Option -->
+              <label class="payment-method-card active" id="payMethodCard">
+                <input type="radio" name="payment_method" value="Credit Card" checked onchange="Checkout.selectPaymentMethod('card')" />
+                <div style="flex: 1;">
+                  <strong>Credit / Debit Card</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">Visa, Mastercard, Amex, Discover</div>
+                </div>
+                <div style="display: flex; gap: 0.25rem;">
+                  <span style="font-size: 0.75rem; background: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 4px; font-weight: 700;">VISA</span>
+                  <span style="font-size: 0.75rem; background: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 4px; font-weight: 700;">MC</span>
+                </div>
+              </label>
+
+              <!-- Card Inputs Sub-panel -->
+              <div id="cardFieldsPanel" style="padding: 1rem; background: var(--bg-subtle); border-radius: var(--radius-md); margin-top: -0.25rem; margin-bottom: 0.5rem;">
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                  <label for="cardNumber">Card Number</label>
+                  <input type="text" id="cardNumber" placeholder="4532 •••• •••• 8892" maxlength="19" value="4532 8821 9012 4410" />
+                </div>
+                <div class="form-grid two-col">
+                  <div class="form-group">
+                    <label for="cardExp">Expiration Date</label>
+                    <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" value="12/28" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cardCvc">Security Code (CVV)</label>
+                    <input type="text" id="cardCvc" placeholder="CVC" maxlength="4" value="842" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cash on Delivery Option -->
+              <label class="payment-method-card" id="payMethodCod">
+                <input type="radio" name="payment_method" value="Cash on Delivery" onchange="Checkout.selectPaymentMethod('cod')" />
+                <div style="flex: 1;">
+                  <strong>Cash on Delivery (COD)</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">Pay in cash when your parcel is delivered to your doorstep.</div>
+                </div>
+              </label>
+
+              <!-- PayPal Option -->
+              <label class="payment-method-card" id="payMethodPaypal">
+                <input type="radio" name="payment_method" value="PayPal" onchange="Checkout.selectPaymentMethod('paypal')" />
+                <div style="flex: 1;">
+                  <strong>PayPal / Online Wallet</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">Safe and instantaneous digital payment processing.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Order Review & Submit -->
+        <div>
+          <div class="summary-card">
+            <h3>Order Summary (<span id="summaryCount">0</span> items)</h3>
+
+            <!-- Mini items review list -->
+            <div id="checkoutMiniItems" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="coSubtotal" style="font-weight: 700;">$0.00</span>
+            </div>
+
+            <div class="summary-line" id="coDiscountRow" style="display: none; color: var(--accent);">
+              <span>Discount (<span id="coDiscountLabel">CODEALPHA10</span>)</span>
+              <span id="coDiscountVal">-$0.00</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Estimated Tax (8%)</span>
+              <span id="coTax">$0.00</span>
+            </div>
+
+            <div class="summary-line">
+              <span>Shipping</span>
+              <span id="coShipping">FREE</span>
+            </div>
+
+            <div class="summary-line total">
+              <span>Grand Total</span>
+              <span id="coTotal" style="color: var(--primary);">$0.00</span>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="placeOrderBtn">
+                🔒 Place Order Now
+              </button>
+            </div>
+
+            <div style="margin-top: 1rem; text-align: center; font-size: 0.78rem; color: var(--text-muted);">
+              By placing this order, you agree to our Terms of Service. All transactions are end-to-end verified.
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</div>
+        <div>Official Portal: <a href="https://www.codealpha.tech" target="_blank" rel="noopener" style="color: #818cf8;">www.codealpha.tech</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

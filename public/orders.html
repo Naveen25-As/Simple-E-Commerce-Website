@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders - CodeAlpha Store</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      ✨ Track and manage all your purchases • <a href="https://www.codealpha.tech" target="_blank" rel="noopener">www.codealpha.tech</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>CodeAlpha</span>
+        <span class="brand-badge">Orders</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/index.html" class="btn btn-secondary btn-sm">Browse Catalog</a>
+        <div class="auth-nav-slot"></div>
+        <button class="btn-nav-icon" id="cartOpenBtn" onclick="Cart.openDrawer()" aria-label="Open Shopping Cart">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="badge-count cart-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="flex: 1;">
+    <div class="page-header">
+      <h1 class="section-title">My Orders History</h1>
+      <p class="section-subtitle">View past purchases, order status, and itemized receipts</p>
+    </div>
+
+    <div id="ordersContainer">
+      <div style="text-align: center; padding: 4rem 1rem;">
+        <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--border-color); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+        <p style="margin-top: 1rem; color: var(--text-muted);">Loading your orders...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</div>
+        <div>Official Portal: <a href="https://www.codealpha.tech" target="_blank" rel="noopener" style="color: #818cf8;">www.codealpha.tech</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

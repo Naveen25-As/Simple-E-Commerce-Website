@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmation - CodeAlpha Store</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar no-print">
+    <div class="container">
+      ✨ Thank you for choosing CodeAlpha Store • <a href="https://www.codealpha.tech" target="_blank" rel="noopener">www.codealpha.tech</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar no-print">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>CodeAlpha</span>
+        <span class="brand-badge">Receipt</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/index.html" class="btn btn-secondary btn-sm">Browse Products</a>
+        <div class="auth-nav-slot"></div>
+        <a href="/orders.html" class="btn btn-primary btn-sm">My Orders</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="flex: 1;">
+    <div id="receiptContainer">
+      <div style="text-align: center; padding: 5rem 1rem;">
+        <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--border-color); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+        <p style="margin-top: 1rem; color: var(--text-muted);">Retrieving order confirmation...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 CodeAlpha E-Commerce Store. All rights reserved.</div>
+        <div>Official Portal: <a href="https://www.codealpha.tech" target="_blank" rel="noopener" style="color: #818cf8;">www.codealpha.tech</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/order-confirmation.js"></script>
+</body>
+</html>
